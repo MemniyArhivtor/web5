@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>EvelX Форум - Главная</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1> EvelX Forum</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#" class="nav-link active">Главная</a>
+                    <a href="#" class="nav-link">Правила</a>
+                    <a href="#" class="nav-link">Контакты</a>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn-primary" onclick="showLoginModal()">Войти</button>
+                    <button class="btn btn-secondary" onclick="showRegisterModal()">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="welcome-section">
+                <div class="welcome-card">
+                    <h2>Добро пожаловать на форум EvelX!</h2>
+                    <p>Присоединяйтесь к нашему сообществу игроков. Обсуждайте игру, делитесь опытом и находите новых друзей.</p>
+                    <div class="server-stats">
+                        <div class="stat">
+                            <i class="fas fa-users"></i>
+                            <span>Онлайн: <strong>127</strong></span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-server"></i>
+                            <span>Сервер: <strong>Активен</strong></span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-comments"></i>
+                            <span>Сообщений: <strong>15,432</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forum-categories">
+                <h2 class="section-title">Категории форума</h2>
+                <div class="categories-grid" id="categoriesGrid">
+                </div>
+            </section>
+
+            <section class="recent-posts">
+                <h2 class="section-title">Последние сообщения</h2>
+                <div class="posts-list" id="recentPosts">
+                </div>
+            </section>
+
+            <!-- Online Users -->
+            <section class="online-users">
+                <h2 class="section-title">Пользователи онлайн</h2>
+                <div class="users-list" id="onlineUsers">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EvelX Server</h3>
+                    <p>Лучший игровой сервер для настоящих геймеров</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Ссылки</h3>
+                    <ul>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">VK</a></li>
+                        <li><a href="#">Telegram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#">Техподдержка</a></li>
+                        <li><a href="#">Правила</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Донат</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EvelX Forum. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Вход в аккаунт</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email или никнейм:</label>
+                    <input type="text" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        Запомнить меня
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Войти</button>
+                <p class="auth-link">Нет аккаунта? <a href="#" onclick="switchToRegister()">Зарегистрироваться</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="regUsername">Никнейм:</label>
+                    <input type="text" id="regUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email:</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль:</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Подтвердите пароль:</label>
+                    <input type="password" id="regConfirmPassword" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms" required>
+                        Я согласен с <a href="#">правилами форума</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+                <p class="auth-link">Уже есть аккаунт? <a href="#" onclick="switchToLogin()">Войти</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('searchModal')">&times;</span>
+            <h2>Поиск по форуму</h2>
+            <div class="search-form">
+                <input type="text" id="searchInput" placeholder="Введите запрос...">
+                <button class="btn btn-primary" onclick="performSearch()">Найти</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </div>
+
+    <script src="./forum-data.js"></script>
+    <script src="./script.js"></script>
+</body>
+
+</html>
